@@ -1,0 +1,481 @@
+﻿@{
+    var userName = User.FindFirst(System.Security.Claims.ClaimTypes.Name)?.Value;
+    var firstLetter = !string.IsNullOrWhiteSpace(userName)
+        ? userName.Trim().First().ToString().ToUpper()
+        : "U";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="icon" type="image/png" href="../images/favicon.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    <link href="~/css/userdashboard/userstyle.css" rel="stylesheet" />
+    <link href="~/css/userdashboard/dashboard.css" rel="stylesheet" />
+    <style>
+        a.active {
+            color: rgb(249 193 34) !important;
+        }
+
+        .icon {
+            padding-top: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+    <!-- ═══════ SIDEBAR ═══════ -->
+    <aside class="sidebar" id="sidebar">
+        <!-- Logo -->
+        <div class="sb-logo">
+            FIRST MLM MVC
+        </div>
+        <!-- User Card -->
+        <div class="sb-user-card">
+            <div class="sb-user-avatar" id="sb-avatar-initials">
+                @firstLetter
+            </div>
+
+            <div style="min-width: 0">
+                <div class="sb-user-name" id="sb-display-name">
+                    @userName
+                </div>
+
+                <div class="sb-user-email" id="sb-display-email">
+                    <span class="online-badge">
+                        <span></span>
+                        Active
+                    </span>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Navigation -->
+        <nav class="sb-nav">
+
+            <div class="sb-section-label">Menu</div>
+
+
+            <!-- Dashboard -->
+            <a asp-controller="user" asp-action="Dashboard" class="nav-link">
+                <div class="sb-item">
+                    <svg viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="6" r="3.5" stroke="currentColor" stroke-width="1.4" />
+                        <path d="M2 16c0-3.5 3.134-5.5 7-5.5s7 2 7 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                    </svg>
+                    Dashboard
+                </div>
+            </a>
+
+
+            <!-- Profile -->
+            <a asp-controller="user" asp-action="Profile" class="nav-link">
+                <div class="sb-item">
+                    <svg viewBox="0 0 18 18" fill="none">
+                        <circle cx="9" cy="6" r="3.5" stroke="currentColor" stroke-width="1.4" />
+                        <path d="M2 16c0-3.5 3.134-5.5 7-5.5s7 5.5 7 5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                    </svg>
+                    My Profile
+                </div>
+            </a>
+            <div class="sb-section-label">
+                Network
+            </div>
+            <a asp-controller="user" asp-action="DirectMember" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">D</span>
+                    Direct Partner
+                </div>
+            </a>
+
+
+            <a asp-controller="user" asp-action="TotalTeamReport" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">T</span>
+                    Total Partner
+                </div>
+            </a>
+
+
+            <a asp-controller="user" asp-action="LevelCounts" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">L</span>
+                    Level Status
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="TeamLevelStatus" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">T</span>
+                    Team Level Status
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="RewardStatus" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">R</span>
+                    Reward Status
+                </div>
+            </a>
+            <div class="sb-section-label">
+                Income
+            </div>
+            <a asp-controller="user" asp-action="TradeProfit" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">T</span>
+                    Trade Profit
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="AllIncomeStatement" asp-route-type="L-Series Income" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">B</span>
+                    Bot Sales Incentive
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="AllIncomeStatement" asp-route-type="F-Series Income" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">F</span>
+                    Franchisee Income
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="AllIncomeStatement" asp-route-type="G-Series Income" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">G</span>
+                    Generation Income
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="AllIncomeStatement" asp-route-type="Daily Trade Profit" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">D</span>
+                    Daily Trade Profit
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="AllIncomeStatement" asp-route-type="S-Series Income"  class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">S</span>
+                    Salary Income
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="AllIncomeStatement" asp-route-type="R-Series Income" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">R</span>
+                    Reward Income
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="AllIncomeStatement" asp-route-type="Booster Income" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">B</span>
+                    Booster Income
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="AllIncomeStatement" asp-route-type="T-Series Income" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">L</span>
+                    Level Income
+                </div>
+            </a>
+            <div class="sb-section-label">
+                Chapter-1
+            </div>
+            <a asp-controller="user" asp-action="AccountActivate" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">B</span>
+                    Bot Testing Fees
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="BrokerDetails" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">B</span>
+                    Broker Test Request
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="BrokerDetailsHistory" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">H</span>
+                    Broker Form History
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="AccountSignal" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">A</span>
+                    Activate
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="FrenchiseeRequest" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">F</span>
+                    Franchisee Request
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="IdTopupDetail" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">T</span>
+                    Trading Fund History
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="Topupwallet" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">W</span>
+                    Wallet Statement
+                </div>
+            </a>
+
+
+            <a asp-controller="user" asp-action="RepaymentProfitList" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">P</span>
+                    Profit Repayment List
+                </div>
+            </a>
+            <div class="sb-section-label">
+                Chapter-2
+            </div>
+            <a asp-controller="user" asp-action="AccountUpgradeStandard" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">C2</span>
+                    Chapter-2 Package
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="TradingTopUpDetails" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">H</span>
+                    Chapter-2 Package History
+                </div>
+            </a>
+            <div class="sb-section-label">
+                Deposit
+            </div>
+            <a asp-controller="user" asp-action="FundUpload" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">C1</span>
+                    Chapter-1 Wallet
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="FundUploadChapter2" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">C2</span>
+                    Chapter-2 Wallet
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="FundUploadFee" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">F</span>
+                    Fees Wallet
+                </div>
+            </a>
+
+
+            <!-- Financial -->
+            <div class="sb-section-label">
+                Financial
+            </div>
+            <a asp-controller="user" asp-action="WithdrawalRequest" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">W</span>
+                    Chapter-1 Withdrawal
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="NonWithdrawalWorking" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">W</span>
+                    Chapter-2 Withdrawal
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="WithdrawalHistory" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">W</span>
+                    Withdrawal Report
+                </div>
+            </a>
+            <!-- Business Tools -->
+            <div class="sb-section-label">
+                Business Tools
+            </div>
+            <a href="/fluxcodes.pdf" target="_blank" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">P</span>
+                    Plan Sheet
+                </div>
+            </a>
+
+
+            <!-- Support -->
+            <div class="sb-section-label">
+                Support
+            </div>
+            <a asp-controller="user" asp-action="CreateTicket" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">Q</span>
+                    Raise Query
+                </div>
+            </a>
+            <a asp-controller="user" asp-action="MyTicket" class="nav-link">
+                <div class="sb-item">
+                    <span class="menu-icon">S</span>
+                    Solution
+                </div>
+            </a>
+        </nav>
+
+
+        <!-- Logout -->
+        <div class="sb-bottom">
+
+            <form asp-controller="user" asp-action="Logout" method="post">
+
+                <button type="submit"
+                        class="nav-link"
+                        style="border:0;background:none;width:100%;text-align:left;padding:0;">
+
+                    <div class="sb-item logout">
+
+                        <svg viewBox="0 0 18 18" fill="none">
+
+                            <path d="M7 15H4a1 1 0 01-1-1V4a1 1 0 011-1h3
+                                 M12 12l3-3-3-3
+                                 M15 9H7"
+                                  stroke="currentColor"
+                                  stroke-width="1.4"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round" />
+
+                        </svg>
+
+                        Logout
+
+                    </div>
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+    <div class="wrapper">
+        <header class="topbar">
+            <button class="tb-menu-btn" type="button" onclick="openSidebar()">
+                <svg viewBox="0 0 16 16" fill="none">
+                    <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+            </button>
+            <div class="tb-title" id="topbar-title">@ViewBag.Title</div>
+            <div class="tb-right">
+                <div class="tb-notif">
+                    <svg viewBox="0 0 16 16" fill="none">
+                        <path d="M8 1a5 5 0 015 5v2l1.5 2H1.5L3 8V6a5 5 0 015-5z" stroke="currentColor" stroke-width="1.4" />
+                        <path d="M6.5 13.5a1.5 1.5 0 003 0" stroke="currentColor" stroke-width="1.4" />
+                    </svg>
+                    <div class="notif-dot"></div>
+                </div>
+                <div class="tb-avatar" id="topbar-avatar">@firstLetter</div>
+            </div>
+        </header>
+
+        <main class="content">
+            <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+
+                @if (TempData["success"] != null)
+                {
+                    <div class="toast text-bg-success border-0"
+                         id="successToast"
+                         role="alert"
+                         aria-live="assertive"
+                         aria-atomic="true">
+
+                        <div class="d-flex">
+                            <div class="toast-body">
+                                <i class="bi bi-check-circle-fill me-2"></i>
+                                @TempData["success"]
+                            </div>
+
+                            <button type="button"
+                                    class="btn-close btn-close-white me-2 m-auto"
+                                    data-bs-dismiss="toast">
+                            </button>
+                        </div>
+                    </div>
+                }
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="toast text-bg-danger border-0"
+                         id="errorToast"
+                         role="alert"
+                         aria-live="assertive"
+                         aria-atomic="true">
+
+                        <div class="d-flex">
+                            <div class="toast-body">
+                                <i class="bi bi-exclamation-circle-fill me-2"></i>
+                                @TempData["Error"]
+                            </div>
+
+                            <button type="button"
+                                    class="btn-close btn-close-white me-2 m-auto"
+                                    data-bs-dismiss="toast">
+                            </button>
+                        </div>
+                    </div>
+                }
+
+            </div>
+            @RenderBody()
+        </main>
+        <script src="~/js/userdashboard/dashboard.js"></script>
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+        <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    </div>
+    <script>
+
+        function openSidebar() {
+            document.getElementById('sidebar').classList.add('open');
+            document.getElementById('overlay').classList.add('show');
+        }
+
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('overlay').classList.remove('show');
+        }
+
+
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            var successToast = document.getElementById("successToast");
+
+            if (successToast) {
+                var toast = new bootstrap.Toast(successToast, {
+                    delay: 5000
+                });
+
+                toast.show();
+            }
+
+            var errorToast = document.getElementById("errorToast");
+
+            if (errorToast) {
+                var toast = new bootstrap.Toast(errorToast, {
+                    delay: 5000
+                });
+
+                toast.show();
+            }
+
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

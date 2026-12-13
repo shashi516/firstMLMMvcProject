@@ -1,0 +1,348 @@
+﻿@model FirstMLMMVC.ViewModel.DashboardPageVM
+@{
+    ViewData["title"] = "Dashboard";
+    Layout = "~/Views/Shared/_userMaster.cshtml";
+}
+@{
+    var prefix = $"{Context.Request.Scheme}://{Context.Request.Host}";
+    var refid = $"{prefix}/Home/Registration?ref={Model.Dashboard?.loginid}";
+    var tradingper = @Model.Capping?.TradePercentage;
+    var botfeeper = @Model.Capping?.BotFeePercentage;
+    var frenchiseper = @Model.Capping?.FrenchiseePercentage;
+    var investper = @Model.Capping?.InvestmentPercentage;
+}
+
+<div class="dx">
+
+    <!-- Referral link -->
+    <section class="dx-card dx-referral">
+        <div class="dx-referral-text">
+            <span class="dx-eyebrow">Your personal link</span>
+
+            <a id="dxInviteLink"
+               class="dx-link"
+               href="@refid"
+               target="_blank"
+               rel="noopener">
+                @refid
+            </a>
+        </div>
+
+        <div class="dx-referral-actions">
+            <button type="button"
+                    class="dx-btn dx-btn-soft"
+                    id="dxCopyBtn">
+                <i class="fa-regular fa-copy"></i>
+                <span>Copy</span>
+            </button>
+
+            <button type="button"
+                    class="dx-btn dx-btn-wa"
+                    id="dxWaBtn">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span class="dx-hide-xs">WhatsApp</span>
+            </button>
+
+            <button type="button"
+                    class="dx-btn dx-btn-tg"
+                    id="dxTgBtn">
+                <i class="fa-brands fa-telegram"></i>
+                <span class="dx-hide-xs">Telegram</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Repayment alert (condition laga ke show/hide karo) -->
+    <div class="dx-alert" role="alert">
+        <div class="dx-alert-msg"><i class="fa-solid fa-circle-exclamation"></i><span>Your repayment is pending.</span></div>
+        <a class="dx-btn dx-btn-danger" href="#">Pay now</a>
+    </div>
+
+    <!-- Chapter 1 capping -->
+    <section class="dx-section">
+        <header class="dx-section-head"><h2>Chapter 1 capping</h2></header>
+        <div class="row g-3">
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="dx-card dx-cap">
+                    <div class="dx-cap-top"><span>Trading capping</span><strong>@tradingper%</strong></div>
+                    <div class="dx-track"><div class="dx-fill" style="width:@tradingper%"></div></div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="dx-card dx-cap">
+                    <div class="dx-cap-top"><span>Bot fees capping</span><strong>@botfeeper%</strong></div>
+                    <div class="dx-track"><div class="dx-fill" style="width:@botfeeper%"></div></div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="dx-card dx-cap">
+                    <div class="dx-cap-top"><span>Franchisee capping</span><strong>@frenchiseper%</strong></div>
+                    <div class="dx-track"><div class="dx-fill" style="width:@frenchiseper%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 2 capping -->
+    <section class="dx-section">
+        <header class="dx-section-head"><h2>Chapter 2 capping</h2></header>
+        <div class="row g-3">
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="dx-card dx-cap">
+                    <div class="dx-cap-top"><span>Investment capping</span><strong>@investper%</strong></div>
+                    <div class="dx-track"><div class="dx-fill" style="width:@investper%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 1 tiles -->
+    <section class="dx-section">
+        <header class="dx-section-head"><h2>Chapter 1</h2></header>
+        <div class="row g-3">
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-primary">
+                    <span class="dx-tile-icon"><i class="bi bi-wallet2"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">@Model.Dashboard?.TopupWallet.ToString("f2")</span>
+                        <span class="dx-tile-label">Chapter 1 Wallet</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-danger">
+                    <span class="dx-tile-icon"><i class="bi bi-cash-stack"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">@Model.Dashboard?.total_deposits.ToString("f2")</span>
+                        <span class="dx-tile-label">Bot Test Fees</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-info">
+                    <span class="dx-tile-icon"><i class="bi bi-cash-stack"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">@Model.Dashboard?.SignalPackage.ToString("f2")</span>
+                        <span class="dx-tile-label">Trading Bot</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-primary">
+                    <span class="dx-tile-icon"><i class="bi bi-coin"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">@Model.Dashboard?.Lseries_income.ToString("f2")</span>
+                        <span class="dx-tile-label">Bot Sales Income</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-danger">
+                    <span class="dx-tile-icon"><i class="bi bi-coin"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">0.00</span>
+                        <span class="dx-tile-label">Franchisee Income</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-secondary">
+                    <span class="dx-tile-icon"><i class="bi bi-coin"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">0.00</span>
+                        <span class="dx-tile-label">Generation Income</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-secondary">
+                    <span class="dx-tile-icon"><i class="bi bi-coin"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">0.00</span>
+                        <span class="dx-tile-label">Weekly Trade Profit</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-warning">
+                    <span class="dx-tile-icon"><i class="bi bi-coin"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">0.00</span>
+                        <span class="dx-tile-label">Chapter 1 Total Income</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-info">
+                    <span class="dx-tile-icon"><i class="bi bi-bank"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">0.00</span>
+                        <span class="dx-tile-label">Chapter 1 Withdrawal</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-success">
+                    <span class="dx-tile-icon"><i class="bi bi-cash-coin"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">0.00</span>
+                        <span class="dx-tile-label">Chapter 1 Balance</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 2 tiles -->
+    <section class="dx-section">
+        <header class="dx-section-head"><h2>Chapter 2</h2></header>
+        <div class="row g-3">
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-primary">
+                    <span class="dx-tile-icon"><i class="bi bi-wallet2"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">@Model.Dashboard?.TokenWallet.ToString("f2")</span>
+                        <span class="dx-tile-label">Chapter 2 Wallet</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-danger">
+                    <span class="dx-tile-icon"><i class="bi bi-cash-stack"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">@Model.Dashboard?.investmentpackage.ToString("f2")</span>
+                        <span class="dx-tile-label">Chapter 2 Package</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-secondary">
+                    <span class="dx-tile-icon"><i class="bi bi-coin"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">0.00</span>
+                        <span class="dx-tile-label">Daily Trade Profit</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-warning">
+                    <span class="dx-tile-icon"><i class="bi bi-coin"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">0.00</span>
+                        <span class="dx-tile-label">Salary Income</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-success">
+                    <span class="dx-tile-icon"><i class="bi bi-coin"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">0.00</span>
+                        <span class="dx-tile-label">Reward Income</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-info">
+                    <span class="dx-tile-icon"><i class="bi bi-coin"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">0.00</span>
+                        <span class="dx-tile-label">Booster Income</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-success">
+                    <span class="dx-tile-icon"><i class="bi bi-coin"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">0.00</span>
+                        <span class="dx-tile-label">Team Income</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-info">
+                    <span class="dx-tile-icon"><i class="bi bi-coin"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">0.00</span>
+                        <span class="dx-tile-label">Chapter 2 Total Income</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-secondary">
+                    <span class="dx-tile-icon"><i class="bi bi-bank"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">0.00</span>
+                        <span class="dx-tile-label">Chapter 2 Withdrawal</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-info">
+                    <span class="dx-tile-icon"><i class="bi bi-cash-coin"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">0.00</span>
+                        <span class="dx-tile-label">Chapter 2 Balance</span>
+                    </span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <a href="#" class="dx-tile dx-tone-warning">
+                    <span class="dx-tile-icon"><i class="bi bi-wallet2"></i></span>
+                    <span class="dx-tile-body">
+                        <span class="dx-tile-value">0.00</span>
+                        <span class="dx-tile-label">Fees Wallet</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile + Team -->
+    <section class="dx-section">
+        <div class="row g-3">
+            <div class="col-12 col-lg-6">
+                <div class="dx-card dx-list-card">
+                    <h3 class="dx-list-title">Profile</h3>
+                    <ul class="dx-list">
+                        <li><span>User ID</span><b class="dx-pill dx-pill-primary">@Model.Dashboard?.loginid</b></li>
+                        <li><span>Sponsor ID</span><b class="dx-pill dx-pill-primary">@Model.Dashboard?.sponserID</b></li>
+                        <li><span>Franchisee Status</span><b class="dx-pill dx-pill-info">@Model.Dashboard?.frenchiseStatus</b></li>
+                        <li><span>Chapter-1 Status</span><b class="dx-pill dx-pill-success">@Model.Dashboard?.Chapter1status</b></li>
+                        <li><span>Chapter-2 Status</span><b class="dx-pill dx-pill-success">@Model.Dashboard?.Chapter2status</b></li>
+                        <li><span>Date of Joining</span><b class="dx-pill dx-pill-muted">@Model.Dashboard?.regDate</b></li>
+                        <li><span>Date of Activation</span><b class="dx-pill dx-pill-warning">@Model.Dashboard?.TopupDate</b></li>
+                        <li><span>Salary Status</span><b class="dx-pill dx-pill-primary">@Model.Dashboard?.designation</b></li>
+                        <li><span>Reward Status</span><b class="dx-pill dx-pill-muted">@Model.Dashboard?.gift</b></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="dx-card dx-list-card">
+                    <h3 class="dx-list-title">Team</h3>
+                    <ul class="dx-list">    
+                        <li><span>Direct Active Team</span><b class="dx-pill dx-pill-info">@Model.Dashboard?.referrals</b></li>
+                        <li><span>Direct InActive Team</span><b class="dx-pill dx-pill-danger">@Model.Dashboard?.referrals_inactive</b></li>
+                        <li><span>Total Active Team</span><b class="dx-pill dx-pill-info">@Model.Team?.active</b></li>
+                        <li><span>Total InActive Team</span><b class="dx-pill dx-pill-danger">@Model.Team?.inactive</b></li>
+                        <li><span>Team Business</span><b class="dx-pill dx-pill-warning">@Model.Dashboard?.total_business.ToString("f2")</b></li>
+                        <li><span>Stronger Leg Business</span><b class="dx-pill dx-pill-success">@Model.Dashboard?.firstleg.ToString("f2")</b></li>
+                        <li><span>Weaker Leg Business</span><b class="dx-pill dx-pill-danger">@Model.Dashboard?.secondleg.ToString("f2")</b></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="dx-toast" id="dxToast" role="status" aria-live="polite">Link copied</div>
+    <script>
+        window.addEventListener("load", function () {
+            setTimeout(function () {
+                document.querySelectorAll(".dx-fill").forEach(function (bar) {
+                    bar.style.width = bar.dataset.width + "%";
+                });
+            }, 100);
+        });
+    </script>
+</div>

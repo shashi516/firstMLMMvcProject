@@ -1,0 +1,217 @@
+﻿@model FirstMLMMVC.ViewModel.ProfileVM
+@{
+    ViewData["Title"] = "My Profile";
+    Layout = "~/Views/Shared/_userMaster.cshtml";
+}
+
+<div class="dx">
+    <!-- Hero: image + name -->
+    <form id="profilePhotoForm"
+          method="post"
+          enctype="multipart/form-data"
+          asp-controller="user"
+          asp-action="ChangeProfilepic">
+
+        @Html.AntiForgeryToken()
+
+        <section class="dx-card dx-pf-hero">
+
+            <div class="dx-pf-avatar-wrap">
+
+                <img id="pfImg"
+                     class="dx-pf-avatar"
+                     src="~/images/default_img.png"
+                     alt="Profile photo" />
+
+                <label class="dx-pf-cam" title="Change photo">
+
+                    <i class="bi bi-camera"></i>
+
+                    <input type="file"
+                           id="pfFile"
+                           name="ProfilePhoto"
+                           accept="image/*" />
+
+                </label>
+
+            </div>
+
+            <div class="dx-pf-head">
+
+                <div class="dx-pf-name">
+                    @Model.Name
+                </div>
+
+                <div class="dx-pf-sub">
+                    <span>User ID: @Model.LoginId</span>
+                    <span class="dx-pf-badge">Active</span>
+                </div>
+
+                <span class="dx-pf-sub">
+                    Sponsor ID:
+                    @{
+                        var sponsorid = !string.IsNullOrEmpty(Model.sponsorID)
+                        ? Model.sponsorID
+                        : "Root";
+                    }
+                    @sponsorid
+                </span>
+
+            </div>
+
+            <button type="submit"
+                    id="pfSave"
+                    class="dx-btn dx-btn-wa dx-pf-save">
+
+                <i class="fa-solid fa-check"></i>
+                <span>Save photo</span>
+
+            </button>
+
+        </section>
+
+    </form>
+
+    <!-- Details -->
+    <section class="dx-section">
+        <div class="row g-3">
+            <div class="col-12 col-lg-6">
+                <div class="dx-card dx-pf-card">
+                    <h3 class="dx-list-title">Personal information</h3>
+                    <div class="dx-pf-field">
+                        <span class="dx-pf-ico"><i class="bi bi-person-fill"></i></span>
+                        <div class="dx-pf-text">
+                            <span class="dx-pf-label">Full name</span>
+                            <span class="dx-pf-value">@Model.Name</span>
+                        </div>
+                    </div>
+                    <div class="dx-pf-field">
+                        <span class="dx-pf-ico"><i class="bi bi-envelope"></i></span>
+                        <div class="dx-pf-text">
+                            <span class="dx-pf-label">Email</span>
+                            <span class="dx-pf-value">@Model.Emailid</span>
+                        </div>
+                    </div>
+
+                    <div class="dx-pf-field">
+                        <span class="dx-pf-ico"><i class="bi bi-phone"></i></span>
+                        <div class="dx-pf-text">
+                            <span class="dx-pf-label">Mobile</span>
+                            <span class="dx-pf-value">+91 @Model.Mobile</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="dx-card dx-pf-card">
+                    <h3 class="dx-list-title">Wallet &amp; address</h3>
+
+                    <div class="dx-pf-field">
+                        <span class="dx-pf-ico"><i class="bi bi-wallet"></i></span>
+                        <div class="dx-pf-text">
+                            <span class="dx-pf-label">Wallet ID</span>
+                            <span class="dx-pf-value" id="pfWallet">@Model?.WalletId</span>
+                        </div>
+                        <button type="button" class="dx-pf-copy" id="pfCopy" aria-label="Copy wallet ID">
+                            <i class="bi bi-copy "></i>
+                        </button>
+                    </div>
+
+                    <div class="dx-pf-field">
+                        <span class="dx-pf-ico"><i class="bi bi-geo-alt-fill"></i></span>
+                        <div class="dx-pf-text">
+                            <span class="dx-pf-label">Address</span>
+                            <span class="dx-pf-value">@Model?.Address</span>
+                        </div>
+                    </div>
+                    <div class="dx-pf-field text-center">
+                        <a asp-controller="user" asp-action="Editprofile" class="btn btn-primary text-white" >
+                            Edit Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="dx-toast" id="dxToast" role="status" aria-live="polite">Copied</div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            var file = document.getElementById('pfFile'),
+                img = document.getElementById('pfImg'),
+                save = document.getElementById('pfSave'),
+                toast = document.getElementById('dxToast');
+
+            // Photo preview
+            file.addEventListener('change', function () {
+                if (!file.files.length) return;
+                img.src = URL.createObjectURL(file.files[0]);
+                save.classList.add('show');
+            });
+
+            // Wallet ID copy
+            document.getElementById('pfCopy').addEventListener('click', function () {
+                var text = document.getElementById('pfWallet').textContent.trim();
+                if (navigator.clipboard) navigator.clipboard.writeText(text);
+                toast.textContent = 'Wallet ID copied';
+                toast.classList.add('show');
+                setTimeout(function () { toast.classList.remove('show'); }, 2000);
+            });
+        })();
+    </script>
+    <script>
+    $(document).ready(function () {
+
+        $('#SponsorLoginId').on('click',function () {
+
+            var loginId = $(this).val();
+
+            if (loginId === '') {
+                $('#SponsorName').val('');
+                $('#SponsorRegNo').val('');
+                return;
+            }
+
+            $.ajax({
+                    url: '/user/ChangeProfilepic',
+                type: 'GET',
+
+                data: {
+                    loginId: loginId
+                },
+
+                success: function (response) {
+
+                    if (response.success) {
+
+                        $('#SponsorRegNo').val(response.regNo);
+
+                        $('#SponsorName').val(response.name);
+                    }
+                    else {
+
+                        $('#SponsorRegNo').val('');
+                        $('#SponsorName').val('');
+
+                        alert(response.message);
+                    }
+                },
+
+                error: function (xhr, status, error) {
+
+                    alert("ERROR: " + xhr.status);
+
+                    console.log("Status:", status);
+                    console.log("Error:", error);
+                    console.log("Response:", xhr.responseText);
+                }
+            });
+        });
+
+    });
+</script>
+}

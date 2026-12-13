@@ -1,0 +1,229 @@
+﻿@model FirstMLMMVC.ViewModel.RegisterVM
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-md-11">
+
+            <div class="card border-0 shadow-sm">
+
+                <!-- Header -->
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0 text-center">
+                        Create Account
+                    </h4>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    @if (TempData["success"] != null)
+                    {
+                        <div class="alert alert-success" role="alert">
+                            @TempData["success"]
+                        </div>
+                    }
+
+                    <form asp-action="Registration" method="post">
+
+                        <!-- Sponsor Details -->
+                        <h6 class="text-primary fw-bold mb-3 border-bottom pb-2">
+                            Sponsor Details
+                        </h6>
+
+                        <div class="row">
+
+                            <!-- Sponsor ID -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="SponsorId"
+                                       class="form-label fw-semibold">
+                                    Sponsor ID
+                                </label>
+
+                                <input asp-for="SponsorId"
+                                       id="SponsorLoginId"
+                                       class="form-control"
+                                       placeholder="Enter Sponsor ID" />
+
+                                <span asp-validation-for="SponsorId"
+                                      class="text-danger small">
+                                </span>
+                            </div>
+
+                            <!-- Sponsor Name -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">
+                                    Sponsor Name
+                                </label>
+
+                                <input asp-for="SponsorName" id="SponsorName"
+                                       type="text"
+                                       class="form-control"
+                                       placeholder="Sponsor name"
+                                       readonly />
+                            </div>
+
+                        </div>
+
+                        <!-- Hidden Sponsor RegNo -->
+                        <input asp-for="IntroRegNo"
+                               type="hidden"
+                               id="SponsorRegNo" />
+
+                        <!-- Personal Details -->
+                        <h6 class="text-primary fw-bold mt-3 mb-3 border-bottom pb-2">
+                            Personal Details
+                        </h6>
+
+                        <div class="row">
+
+                            <!-- First Name -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FName"
+                                       class="form-label fw-semibold">
+                                    First Name
+                                </label>
+
+                                <input asp-for="FName"
+                                       class="form-control"
+                                       placeholder="Enter first name" />
+
+                                <span asp-validation-for="FName"
+                                      class="text-danger small">
+                                </span>
+                            </div>
+
+                            <!-- Last Name -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="LName"
+                                       class="form-label fw-semibold">
+                                    Last Name
+                                </label>
+
+                                <input asp-for="LName"
+                                       class="form-control"
+                                       placeholder="Enter last name" />
+
+                                <span asp-validation-for="LName"
+                                      class="text-danger small">
+                                </span>
+                            </div>
+
+                            <!-- Mobile -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Mobile"
+                                       class="form-label fw-semibold">
+                                    Mobile
+                                </label>
+
+                                <input asp-for="Mobile"
+                                       class="form-control"
+                                       placeholder="Enter mobile number" />
+
+                                <span asp-validation-for="Mobile"
+                                      class="text-danger small">
+                                </span>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Email"
+                                       class="form-label fw-semibold">
+                                    Email
+                                </label>
+
+                                <input asp-for="Email"
+                                       type="email"
+                                       class="form-control"
+                                       placeholder="Enter email address" />
+
+                                <span asp-validation-for="Email"
+                                      class="text-danger small">
+                                </span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Pass"
+                                       class="form-label fw-semibold">
+                                    Password
+                                </label>
+
+                                <input asp-for="Pass"
+                                       type="password"
+                                       class="form-control"
+                                       placeholder="Enter password" />
+
+                                <span asp-validation-for="Pass"
+                                      class="text-danger small">
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <!-- Register Button -->
+                        <div class="d-grid mt-4">
+                            <button type="submit"
+                                    class="btn btn-primary btn-lg">
+                                Register
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+
+        $('#SponsorLoginId').on('change', function () {
+
+            var loginId = $(this).val();
+
+            if (loginId === '') {
+                $('#SponsorName').val('');
+                $('#SponsorRegNo').val('');
+                return;
+            }
+
+            $.ajax({
+                url: '/Home/GetSponsorDetails',
+                type: 'GET',
+
+                data: {
+                    loginId: loginId
+                },
+
+                success: function (response) {
+
+                    if (response.success) {
+
+                        $('#SponsorRegNo').val(response.regNo);
+
+                        $('#SponsorName').val(response.name);
+                    }
+                    else {
+
+                        $('#SponsorRegNo').val('');
+                        $('#SponsorName').val('');
+
+                        alert(response.message);
+                    }
+                },
+
+                error: function (xhr, status, error) {
+
+                    alert("ERROR: " + xhr.status);
+
+                    console.log("Status:", status);
+                    console.log("Error:", error);
+                    console.log("Response:", xhr.responseText);
+                }
+            });
+        });
+
+    });
+</script>
